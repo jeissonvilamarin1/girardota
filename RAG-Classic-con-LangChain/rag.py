@@ -40,7 +40,12 @@ if __name__ == '__main__':
 
     #======================= Paso 4: VectorStore - Llevamos los Embeddings a Supabase ====================
     supabase_url = os.getenv("SUPABASE_URL")
-    supabase_key = os.getenv("SUPABASE_SECRET_KEY")
+    supabase_key = os.getenv("SUPABASE_SERVICE_KEY")
+
+    if not supabase_url or not supabase_key:
+        raise RuntimeError(
+            "Faltan SUPABASE_URL o SUPABASE_SERVICE_KEY en el archivo .env"
+        )
 
     client = create_client(supabase_url, supabase_key)
 
