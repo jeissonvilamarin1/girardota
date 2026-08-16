@@ -25,9 +25,11 @@ if __name__ == '__main__':
 
 
     #============================= Paso 2: Document Splitting o Chunking ===========================================
+    # 1500/300: con 512 las tablas del manual (bancos, cuentas de recaudo)
+    # se partian a la mitad y el agente recibia listas truncadas.
     text_splitter =  RecursiveCharacterTextSplitter(
-        chunk_size = 512, #1024
-        chunk_overlap = 128,
+        chunk_size = 1500,
+        chunk_overlap = 300,
     )
     chunks = text_splitter.split_documents(
         documents=documentos

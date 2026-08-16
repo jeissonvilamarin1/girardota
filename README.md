@@ -3,7 +3,12 @@
 Diseño de Agentes IA con **LangChain v1.0** — Módulo 2, Sesiones 1 y 2.
 
 Programa AI Engineer · **DataPath**
-Autor: Ing. Kevin Inofuente Colque
+Autor original: Ing. Kevin Inofuente Colque
+
+> **Nota:** este repositorio es una copia de trabajo del material del curso, adaptada
+> para el caso del Municipio de Girardota. El diseño original y la autoría del código
+> pertenecen a DataPath. Repo original:
+> [KevinInoCol/DP-LangChain-Agents-Design-2026](https://github.com/KevinInoCol/DP-LangChain-Agents-Design-2026)
 
 ---
 
@@ -19,7 +24,7 @@ nueva, para que veas exactamente qué problema resuelve cada pieza de la arquite
 | **C** | Base de conocimiento (RAG como tool) | Cómo el LLM **decide** cuándo consultar tus datos |
 | **D** | Internet + fecha/hora | Cómo orquestar **varias tools** en un solo agente |
 
-Y al final, `main_chatwoot_ia_off.py` conecta el agente D a un canal real de atención
+Y al final, `main_chatwoot.py` conecta el agente D a un canal real de atención
 (**Chatwoot**), con control humano sobre cuándo responde la IA.
 
 ---
@@ -61,7 +66,7 @@ Abre el `.env` y rellena **solo** lo que necesita el agente que vas a correr:
 | `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` | Base de conocimiento (RAG) | C, D |
 | `TAVILY_API_KEY` | Búsqueda en internet | D |
 | `AGENT_TIMEZONE` | Zona horaria del agente | D |
-| `CHATWOOT_*` | Integración con Chatwoot | `main_chatwoot_ia_off.py` |
+| `CHATWOOT_*` | Integración con Chatwoot | `main_chatwoot.py` |
 
 > ⚠️ El `.env` **nunca** se sube a GitHub — ya está en el `.gitignore`.
 > El archivo que sí se versiona es `.env.example`, que no lleva credenciales reales.
@@ -202,11 +207,11 @@ función de búsqueda deben existir en Supabase — el SQL está en
 
 ## Integración con Chatwoot
 
-`main_chatwoot_ia_off.py` levanta un servidor **FastAPI** que conecta el agente D a
+`main_chatwoot.py` levanta un servidor **FastAPI** que conecta el agente D a
 Chatwoot como canal de atención real.
 
 ```bash
-python main_chatwoot_ia_off.py
+python main_chatwoot.py
 # Servidor en http://0.0.0.0:8000
 ```
 
@@ -235,7 +240,7 @@ Así un asesor humano puede tomar el control de una conversación en cualquier m
 ```
 .
 ├── main.py                          # Orquestador: menú para elegir agente
-├── main_chatwoot_ia_off.py          # Servidor FastAPI ↔ Chatwoot
+├── main_chatwoot.py          # Servidor FastAPI ↔ Chatwoot
 │
 ├── Agente-Basico-A/                 # Sin memoria
 ├── Agente-Basico-B-con-Historico-de-Conversacion/

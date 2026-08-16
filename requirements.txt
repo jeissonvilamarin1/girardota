@@ -23,7 +23,6 @@ psycopg[binary]           # Driver PostgreSQL v3
 # BASE DE CONOCIMIENTO (RAG con Supabase)
 # ============================================
 supabase>=1.0.0           # Cliente de Supabase
-numpy                     # Cálculo de similitud coseno
 
 # ============================================
 # RAG CLASSIC - Ingesta de documentos
@@ -35,6 +34,7 @@ pypdf                     # Loader de PDFs (PyPDFLoader)
 # TOOLS
 # ============================================
 langchain-tavily          # Búsqueda en internet (Tavily) - Nueva API
+langchain-mcp-adapters    # Adaptadores MCP para LangChain
 tavily-python             # Cliente base de Tavily
 
 # ============================================
