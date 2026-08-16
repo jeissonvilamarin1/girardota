@@ -1,0 +1,16 @@
+# CRITICO: nunca hornear credenciales en la imagen.
+# Las variables se inyectan desde el panel de Easypanel.
+.env
+.env.*
+env.example
+
+.git
+.gitignore
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.ipynb
+.ipynb_checkpoints/
+tasks/
+Comandos.md
